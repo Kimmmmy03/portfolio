@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /*
+   * Palette: Indigo & Teal.
+   * --accent  = teal (primary: links, tags, CTAs)
+   * --emerald2 = indigo (secondary: availability, "open to work", badges)
+   */
+  :root {
+    /* Light — cool white */
+    --paper: 245 247 251; /* #f5f7fb */
+    --ink: 15 23 41; /* #0f1729 slate-navy */
+    --muted: 71 85 105; /* slate-600 */
+    --subtle: 100 116 139; /* slate-500 */
+    --line: 226 232 240; /* slate-200 */
+    --card: 255 255 255; /* white */
+    --accent: 15 118 110; /* teal-700 */
+    --accent-soft: 45 212 191; /* teal-400 */
+    --emerald2: 79 70 229; /* indigo-600 */
+  }
+
+  .dark {
+    /* Dark — deep navy */
+    --paper: 11 18 32; /* #0b1220 */
+    --ink: 231 237 243; /* #e7edf3 */
+    --muted: 151 166 187; /* slate-ish */
+    --subtle: 100 116 139; /* slate-500 */
+    --line: 31 43 64; /* #1f2b40 */
+    --card: 18 28 46; /* #121c2e */
+    --accent: 45 212 191; /* teal-400 */
+    --accent-soft: 13 148 136; /* teal-600 */
+    --emerald2: 129 140 248; /* indigo-400 */
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: rgb(var(--accent) / 0.22);
+  }
+
+  /* Subtle paper grain / vignette that adapts to theme */
+  .bg-grid {
+    background-image: radial-gradient(
+      rgb(var(--ink) / 0.05) 1px,
+      transparent 1px
+    );
+    background-size: 22px 22px;
+  }
+}
+
+@layer components {
+  .container-content {
+    @apply mx-auto w-full max-w-content px-6 sm:px-8;
+  }
+
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-[0.2em] text-accent;
+  }
+
+  .tag {
+    @apply inline-flex items-center rounded-full border border-line bg-card px-3 py-1
+           font-mono text-[0.72rem] text-muted transition-colors;
+  }
+
+  .link-underline {
+    @apply relative inline-flex items-center gap-1.5 text-ink transition-colors hover:text-accent;
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
