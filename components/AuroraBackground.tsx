@@ -1,9 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import { useReducedMotion } from "framer-motion";
-import Aurora from "./reactbits/Aurora";
 import { useTheme } from "./ThemeProvider";
+
+// Code-split the WebGL component (and its `ogl` dependency) into its own chunk.
+// It's only fetched when the component below actually renders it — i.e. on
+// larger screens — so phones never download `ogl` at all.
+const Aurora = dynamic(() => import("./reactbits/Aurora"), { ssr: false });
 
 // On-brand tuning of the Aurora background. Kept subtle and masked so it reads
 // as ambient light rather than a flashy gradient.
