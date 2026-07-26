@@ -5,20 +5,35 @@ import { useReducedMotion } from "framer-motion";
 import Aurora from "./reactbits/Aurora";
 import { useTheme } from "./ThemeProvider";
 
-// Warm, on-brand tuning of the Aurora background. Kept subtle and masked so it
-// reads as ambient light rather than a flashy gradient.
+// On-brand tuning of the Aurora background. Kept subtle and masked so it reads
+// as ambient light rather than a flashy gradient.
 const DARK_STOPS = ["#4338ca", "#14b8a6", "#4338ca"];
 const LIGHT_STOPS = ["#6366f1", "#2dd4bf", "#818cf8"];
 
 export function AuroraBackground() {
   const { theme } = useTheme();
   const reduce = useReducedMotion();
-  const [mounted, setMounted] = useState(false);
+  const [enabled, setEnabled] = useState(false);
 
-  useEffect(() => setMounted(true), []);
+  useEffect(() => {
+    // Only run the WebGL shader on larger, capable screens. Phones tend to
+    // choke on a full-screen fragment shader (blank/frozen tab), so we skip it
+    // there and rely on the lightweight grid + glow instead.
+    const mq = window.matchMedia("(min-width: 768px)");
+    const lowCores =
+      typeof navigator !== "undefined" &&
+      typeof navigator.hardwareConcurrency === "number" &&
+      navigator.hardwareConcurrency > 0 &&
+      navigator.hardwareConcurrency <= 4;
 
-  // Skip the WebGL canvas entirely when the user prefers reduced motion.
-  if (!mounted || reduce) return null;
+    const update = () => setEnabled(mq.matches && !lowCores);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  // Skip the WebGL canvas for reduced-motion users and on small/low-power devices.
+  if (!enabled || reduce) return null;
 
   const isDark = theme === "dark";
 

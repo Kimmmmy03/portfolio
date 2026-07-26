@@ -163,6 +163,7 @@ export function Hero() {
                 width={2244}
                 height={2464}
                 priority
+                sizes="(min-width: 1024px) 352px, (min-width: 640px) 320px, 288px"
                 className="relative z-10 mx-auto h-auto w-full object-bottom [mask-image:linear-gradient(to_bottom,black_92%,transparent_100%)]"
               />
             </div>

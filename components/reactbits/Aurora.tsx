@@ -138,7 +138,9 @@ export default function Aurora(props: AuroraProps) {
       renderer = new Renderer({
         alpha: true,
         premultipliedAlpha: true,
-        antialias: true,
+        // antialias off + clamped pixel ratio keeps GPU cost down.
+        antialias: false,
+        dpr: Math.min(window.devicePixelRatio || 1, 1.5),
       });
     } catch {
       // WebGL unavailable/disabled — skip the effect gracefully.
