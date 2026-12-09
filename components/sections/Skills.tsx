@@ -4,7 +4,7 @@ import { SectionHeading } from "../SectionHeading";
 
 export function Skills() {
   return (
-    <section id="skills" className="scroll-mt-20 border-t border-line py-20 sm:py-28">
+    <section id="skills" className="scroll-mt-16 border-t border-line py-14 sm:py-28">
       <div className="container-content">
         <SectionHeading
           index="03"

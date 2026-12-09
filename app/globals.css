@@ -89,3 +89,23 @@
     transition-duration: 0.001ms !important;
   }
 }
+
+/* Lite lanyard badge (phones/tablets): gentle compositor-only sway. */
+@keyframes badge-sway {
+  0%,
+  100% {
+    transform: rotate(-1.8deg);
+  }
+  50% {
+    transform: rotate(1.8deg);
+  }
+}
+.badge-sway {
+  transform-origin: 50% 0;
+  animation: badge-sway 5.5s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .badge-sway {
+    animation: none;
+  }
+}

@@ -35,7 +35,7 @@ const channels = [
 
 export function Contact() {
   return (
-    <section id="contact" className="scroll-mt-20 border-t border-line py-20 sm:py-28">
+    <section id="contact" className="scroll-mt-16 border-t border-line py-14 sm:py-28">
       <div className="container-content">
         <Reveal className="mx-auto max-w-3xl text-center">
           <div className="mb-3 flex items-center justify-center gap-3">
@@ -67,31 +67,34 @@ export function Contact() {
           </div>
         </Reveal>
 
-        <div className="mx-auto mt-14 grid max-w-3xl gap-4 sm:grid-cols-3">
+        <div className="mx-auto mt-10 grid max-w-3xl gap-3 sm:mt-14 sm:grid-cols-3 sm:gap-4">
           {channels.map((c, i) => (
             <Reveal key={c.label} delay={i * 0.08}>
               <a
                 href={c.href}
                 target={c.href.startsWith("http") ? "_blank" : undefined}
                 rel={c.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                className={`group flex h-full flex-col rounded-2xl border border-line bg-card p-5 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg ${c.hover}`}
+                className={`group flex h-full items-center gap-4 rounded-2xl border border-line bg-card p-4 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg sm:flex-col sm:items-stretch sm:gap-0 sm:p-5 ${c.hover}`}
               >
-                <div className="mb-4 flex items-center justify-between">
+                <div className="flex shrink-0 items-center justify-between sm:mb-4">
                   <span
                     className={`grid h-10 w-10 place-items-center rounded-xl ${c.chip}`}
                   >
                     <c.Icon className="h-5 w-5" />
                   </span>
-                  <ArrowUpRight className="h-4 w-4 text-subtle transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" />
+                  <ArrowUpRight className="hidden h-4 w-4 text-subtle transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent sm:block" />
                 </div>
-                <p className="font-mono text-xs uppercase tracking-[0.15em] text-subtle">
-                  {c.label}
-                </p>
-                <p
-                  className={`mt-1 break-words text-sm font-medium underline-offset-4 group-hover:underline ${c.value_color}`}
-                >
-                  {c.value}
-                </p>
+                <div className="min-w-0 flex-1">
+                  <p className="font-mono text-xs uppercase tracking-[0.15em] text-subtle">
+                    {c.label}
+                  </p>
+                  <p
+                    className={`mt-1 break-words text-sm font-medium underline-offset-4 group-hover:underline ${c.value_color}`}
+                  >
+                    {c.value}
+                  </p>
+                </div>
+                <ArrowUpRight className="h-4 w-4 shrink-0 text-subtle sm:hidden" />
               </a>
             </Reveal>
           ))}

@@ -114,13 +114,12 @@ function paintFront(ctx: CanvasRenderingContext2D, photo: HTMLImageElement | nul
   ctx.fill();
   ctx.clip();
   if (photo) {
-    // Head-and-shoulders crop: the photo is a little wider than the panel and
-    // overflows the bottom, so the face takes up as much of the card as possible.
-    const w = pw + 40;
-    const h = (photo.height / photo.width) * w;
+    // Full upper-body framing, bottom-aligned in the panel.
+    const h = 650;
+    const w = (photo.width / photo.height) * h;
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = "high";
-    ctx.drawImage(photo, W / 2 - w / 2, py + 22, w, h);
+    ctx.drawImage(photo, W / 2 - w / 2, py + ph - h, w, h);
   }
   ctx.restore();
   ctx.save();

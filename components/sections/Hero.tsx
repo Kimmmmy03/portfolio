@@ -30,13 +30,13 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28"
+      className="relative overflow-hidden pt-28 pb-16 sm:pt-40 sm:pb-28"
     >
       {/* ambient background */}
       <AuroraBackground />
       <div className="bg-grid pointer-events-none absolute inset-0 opacity-60" />
-      <div className="pointer-events-none absolute -top-24 right-[-10%] h-[28rem] w-[28rem] rounded-full bg-accent-soft/20 blur-[120px]" />
-      <div className="pointer-events-none absolute bottom-[-20%] left-[-10%] h-[24rem] w-[24rem] rounded-full bg-emerald2/10 blur-[120px]" />
+      <div className="pointer-events-none absolute -top-24 right-[-10%] hidden h-[28rem] w-[28rem] rounded-full bg-accent-soft/20 blur-[120px] lg:block" />
+      <div className="pointer-events-none absolute bottom-[-20%] left-[-10%] hidden h-[24rem] w-[24rem] rounded-full bg-emerald2/10 blur-[120px] lg:block" />
 
       <div className="container-content relative">
         <div className="grid items-center gap-12 lg:grid-cols-[1.35fr_1fr]">
@@ -68,7 +68,8 @@ export function Hero() {
               variants={item}
               className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-1 text-lg font-medium text-ink sm:text-xl"
             >
-              <span>Software Engineering student &amp; aspiring</span>
+              <span className="basis-full sm:basis-auto">Software Engineering student &amp;</span>
+              <span>aspiring</span>
               <RotatingText
                 texts={[...profile.roles]}
                 mainClassName="overflow-hidden rounded-md bg-accent/10 px-2 py-0.5 font-semibold text-accent"
@@ -100,19 +101,20 @@ export function Hero() {
 
             <motion.div
               variants={item}
-              className="mt-8 flex flex-wrap items-center gap-3"
+              className="mt-8 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center"
             >
               <a
                 href={profile.resumePath}
                 download={profile.resumeDownloadName}
-                className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-paper transition-transform hover:-translate-y-0.5"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-medium text-paper transition-transform hover:-translate-y-0.5 sm:py-2.5"
               >
                 <Download className="h-4 w-4" />
-                Download Resume
+                <span className="sm:hidden">Resume</span>
+                <span className="hidden sm:inline">Download Resume</span>
               </a>
               <a
                 href="#contact"
-                className="inline-flex items-center gap-2 rounded-full border border-line bg-card px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-accent/40 hover:text-accent"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-line bg-card px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-accent/40 hover:text-accent sm:py-2.5"
               >
                 Contact Me
               </a>
@@ -130,9 +132,9 @@ export function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="relative -mx-4 -mb-6 sm:mx-0 lg:-mb-10 lg:-ml-14 lg:-mr-6 lg:-mt-40"
+            className="relative -mt-4 lg:-mb-10 lg:-ml-24 lg:-mr-6 lg:-mt-40"
           >
-            <HeroLanyard className="h-[27rem] w-full [mask-image:linear-gradient(to_bottom,transparent,black_14%)] sm:h-[32rem] lg:h-[46rem]" />
+            <HeroLanyard className="w-full" />
           </motion.div>
         </div>
 
@@ -141,7 +143,7 @@ export function Hero() {
           initial={reduce ? { opacity: 0 } : { opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.5 }}
-          className="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4"
+          className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4"
         >
           {highlights.map((h) => (
             <div key={h.label} className="bg-paper p-5 text-center sm:text-left">

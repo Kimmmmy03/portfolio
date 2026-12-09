@@ -6,12 +6,14 @@ import { Reveal } from "../Reveal";
 import { SectionHeading } from "../SectionHeading";
 import SpotlightCard from "../reactbits/SpotlightCard";
 import { useTheme } from "../ThemeProvider";
+import { FINE_POINTER, useMediaQuery } from "@/lib/useMediaQuery";
 
 export function Projects() {
   const { theme } = useTheme();
+  const fine = useMediaQuery(FINE_POINTER);
 
   return (
-    <section id="projects" className="scroll-mt-20 border-t border-line py-20 sm:py-28">
+    <section id="projects" className="scroll-mt-16 border-t border-line py-14 sm:py-28">
       <div className="container-content">
         <SectionHeading
           index="04"
@@ -28,20 +30,7 @@ export function Projects() {
               as="article"
               className="h-full"
             >
-              <SpotlightCard
-                theme={theme}
-                spotlightColor={theme === "dark" ? "#2dd4bf" : "#0f766e"}
-                intensity={0.18}
-                borderGlow={0.8}
-                // Match the site's own card surface and border tokens.
-                style={
-                  {
-                    "--spotlight-card-surface": "rgb(var(--card))",
-                    "--spotlight-card-border": "rgb(var(--line))",
-                  } as React.CSSProperties
-                }
-                className="group flex h-full flex-col !rounded-2xl !p-6 transition-transform duration-300 hover:-translate-y-1 sm:!p-7"
-              >
+              <CardShell fine={fine} theme={theme}>
                 <div className="mb-4 flex items-start justify-between gap-4">
                   <div>
                     <h3 className="font-display text-xl font-medium tracking-tight text-ink">
@@ -89,11 +78,49 @@ export function Projects() {
                     </li>
                   ))}
                 </ul>
-              </SpotlightCard>
+              </CardShell>
             </Reveal>
           ))}
         </div>
       </div>
     </section>
+  );
+}
+
+// Spotlight (pointer-tracking) card on mouse devices; a plain, listener-free
+// card on touch devices where the effect can't be seen anyway.
+function CardShell({
+  fine,
+  theme,
+  children,
+}: {
+  fine: boolean;
+  theme: "light" | "dark";
+  children: React.ReactNode;
+}) {
+  if (!fine) {
+    return (
+      <div className="flex h-full flex-col rounded-2xl border border-line bg-card p-5 sm:p-7">
+        {children}
+      </div>
+    );
+  }
+  return (
+    <SpotlightCard
+      theme={theme}
+      spotlightColor={theme === "dark" ? "#2dd4bf" : "#0f766e"}
+      intensity={0.18}
+      borderGlow={0.8}
+      // Match the site's own card surface and border tokens.
+      style={
+        {
+          "--spotlight-card-surface": "rgb(var(--card))",
+          "--spotlight-card-border": "rgb(var(--line))",
+        } as React.CSSProperties
+      }
+      className="group flex h-full flex-col !rounded-2xl !p-6 transition-transform duration-300 hover:-translate-y-1 sm:!p-7"
+    >
+      {children}
+    </SpotlightCard>
   );
 }

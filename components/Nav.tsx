@@ -30,7 +30,7 @@ export function Nav() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "border-b border-line bg-paper/80 backdrop-blur-md"
+          ? "border-b border-line bg-paper/95 lg:bg-paper/80 lg:backdrop-blur-md"
           : "border-b border-transparent"
       }`}
     >
@@ -77,14 +77,14 @@ export function Nav() {
       </nav>
 
       {open ? (
-        <div className="border-t border-line bg-paper/95 backdrop-blur-md lg:hidden">
+        <div className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line bg-paper lg:hidden">
           <div className="container-content flex flex-col py-3">
             {links.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="rounded-lg px-2 py-2.5 text-sm text-muted transition-colors hover:bg-card hover:text-ink"
+                className="rounded-lg px-2 py-3 text-base text-muted transition-colors hover:bg-card hover:text-ink"
               >
                 {link.label}
               </a>

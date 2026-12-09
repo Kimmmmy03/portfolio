@@ -77,9 +77,17 @@ export const experience: ExperienceItem[] = [
     period: "Ongoing to 12 Feb 2027",
     points: [
       "Building software and AI workflow solutions within the TSV team using agentic coding (Claude Code, Codex, agy), agent skills, multi-agent workflows and Playwright testing, supporting faster technology solution delivery.",
+      "Working with Microsoft SQL Server for data and database tasks and Fork for Git version control within the TSV team, applying team-standard tooling to deliver reliable software.",
       "Gained hands-on experience with ATT Eggplant for automated testing, strengthening test coverage for enterprise software delivery.",
     ],
-    tags: ["Agentic Coding", "Multi-Agent Workflows", "Playwright", "ATT Eggplant"],
+    tags: [
+      "Agentic Coding",
+      "Multi-Agent Workflows",
+      "Microsoft SQL Server",
+      "Fork (Git)",
+      "Playwright",
+      "ATT Eggplant",
+    ],
   },
   {
     role: "Freelance Software Developer",
@@ -124,6 +132,7 @@ export const skillGroups: SkillGroup[] = [
   {
     category: "Data & Cloud",
     skills: [
+      "Microsoft SQL Server",
       "NoSQL (Firestore)",
       "Supabase",
       "Google Cloud Platform",
@@ -135,6 +144,7 @@ export const skillGroups: SkillGroup[] = [
     category: "Tools & Practices",
     skills: [
       "Git / GitHub",
+      "Fork",
       "CI/CD (GitHub Actions)",
       "Agile / Scrum",
       "Unit Testing",

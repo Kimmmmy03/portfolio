@@ -1,4 +1,7 @@
-import { Trophy } from "lucide-react";
+"use client";
+
+import { useState } from "react";
+import { ChevronDown, Trophy } from "lucide-react";
 import { achievements, involvement } from "@/data/resume";
 import { Reveal } from "../Reveal";
 import { SectionHeading } from "../SectionHeading";
@@ -8,9 +11,14 @@ const levelColor: Record<string, string> = {
   National: "text-emerald2 border-emerald2/30 bg-emerald2/10",
 };
 
+// Phones show this many achievements until "Show all" is tapped.
+const MOBILE_VISIBLE = 6;
+
 export function Awards() {
+  const [showAll, setShowAll] = useState(false);
+
   return (
-    <section id="awards" className="scroll-mt-20 border-t border-line py-20 sm:py-28">
+    <section id="awards" className="scroll-mt-16 border-t border-line py-14 sm:py-28">
       <div className="container-content">
         <SectionHeading
           index="06"
@@ -22,8 +30,13 @@ export function Awards() {
         <div className="grid gap-10 lg:grid-cols-[1.5fr_1fr]">
           <ul className="space-y-3">
             {achievements.map((a, i) => (
-              <Reveal key={a.title} delay={(i % 4) * 0.05} as="li">
-                <div className="flex items-center gap-4 rounded-xl border border-line bg-card p-4 transition-colors hover:border-accent/30">
+              <Reveal
+                key={a.title}
+                delay={(i % 4) * 0.05}
+                as="li"
+                className={!showAll && i >= MOBILE_VISIBLE ? "hidden sm:block" : undefined}
+              >
+                <div className="flex items-center gap-3 rounded-xl border border-line bg-card px-4 py-3 sm:gap-4 sm:p-4 transition-colors hover:border-accent/30">
                   <Trophy className="h-5 w-5 shrink-0 text-accent" />
                   <div className="flex-1">
                     <p className="text-sm font-medium text-ink">{a.title}</p>
@@ -41,6 +54,19 @@ export function Awards() {
                 </div>
               </Reveal>
             ))}
+            {achievements.length > MOBILE_VISIBLE ? (
+              <li className="sm:hidden">
+                <button
+                  type="button"
+                  onClick={() => setShowAll((v) => !v)}
+                  aria-expanded={showAll}
+                  className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-line py-3 text-sm font-medium text-accent"
+                >
+                  {showAll ? "Show less" : `Show all ${achievements.length}`}
+                  <ChevronDown className={`h-4 w-4 transition-transform ${showAll ? "rotate-180" : ""}`} />
+                </button>
+              </li>
+            ) : null}
           </ul>
 
           {/* Leadership / involvement */}

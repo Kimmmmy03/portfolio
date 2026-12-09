@@ -5,16 +5,16 @@ import { SectionHeading } from "../SectionHeading";
 
 export function Experience() {
   return (
-    <section id="experience" className="scroll-mt-20 border-t border-line py-20 sm:py-28">
+    <section id="experience" className="scroll-mt-16 border-t border-line py-14 sm:py-28">
       <div className="container-content">
         <SectionHeading index="02" eyebrow="Experience" title="Where I work" />
 
         <div className="space-y-6">
           {experience.map((item, i) => (
             <Reveal key={item.role} delay={i * 0.08}>
-              <div className="rounded-2xl border border-line bg-card p-6 sm:p-8">
+              <div className="rounded-2xl border border-line bg-card p-5 sm:p-8">
                 <div className="flex flex-col gap-6 sm:flex-row">
-                  <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-line bg-paper text-accent">
+                  <div className="hidden h-12 w-12 shrink-0 place-items-center rounded-xl sm:grid border border-line bg-paper text-accent">
                     <Briefcase className="h-6 w-6" />
                   </div>
                   <div className="flex-1">

@@ -14,7 +14,7 @@ export function SectionHeading({
   description,
 }: SectionHeadingProps) {
   return (
-    <Reveal className="mb-12 max-w-2xl">
+    <Reveal className="mb-8 max-w-2xl sm:mb-12">
       <div className="mb-3 flex items-center gap-3">
         <span className="font-mono text-xs text-subtle">{index}</span>
         <span className="h-px w-8 bg-line" />

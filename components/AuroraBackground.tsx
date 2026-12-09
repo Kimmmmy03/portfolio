@@ -24,7 +24,7 @@ export function AuroraBackground() {
     // Only run the WebGL shader on larger, capable screens. Phones tend to
     // choke on a full-screen fragment shader (blank/frozen tab), so we skip it
     // there and rely on the lightweight grid + glow instead.
-    const mq = window.matchMedia("(min-width: 768px)");
+    const mq = window.matchMedia("(min-width: 1024px) and (hover: hover) and (pointer: fine)");
     const lowCores =
       typeof navigator !== "undefined" &&
       typeof navigator.hardwareConcurrency === "number" &&
