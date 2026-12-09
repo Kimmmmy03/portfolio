@@ -24,6 +24,17 @@ export const profile = {
   },
 } as const;
 
+// Page sections, in order. Used by the nav menu and the footer.
+export const navSections = [
+  { id: "about", label: "About" },
+  { id: "experience", label: "Experience" },
+  { id: "skills", label: "Skills" },
+  { id: "projects", label: "Projects" },
+  { id: "education", label: "Education" },
+  { id: "awards", label: "Awards" },
+  { id: "contact", label: "Contact" },
+] as const;
+
 // Current status shown in the hero and contact sections.
 export const availability = {
   // Pill label in the hero.
