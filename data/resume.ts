@@ -40,12 +40,12 @@ export const availability = {
   // Pill label in the hero.
   badge: "Open to opportunities",
   // Short line next to the hero badge.
-  short: "Available from 12 Feb 2027",
+  short: "Available from 15 Feb 2027",
   // Intro paragraph in the contact section.
   intro:
-    "I'm currently interning at KWAP until 12 February 2027 and open to any opportunity after that. If you think I'd be a good fit for your team, I'd love to hear from you.",
+    "I'm currently interning at KWAP until 12 February 2027 and available for any opportunity from 15 February 2027. If you think I'd be a good fit for your team, I'd love to hear from you.",
   // Full sentence for the contact section.
-  full: "Open to any opportunity after 12 February 2027.",
+  full: "Available for any opportunity from 15 February 2027.",
 } as const;
 
 // Short punchy stats for the hero strip.
