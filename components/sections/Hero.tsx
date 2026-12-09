@@ -48,7 +48,7 @@ export function Hero() {
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald2" />
                 </span>
                 <span className="font-mono text-xs uppercase tracking-[0.16em] text-emerald2">
-                  Open to internships
+                  {availability.badge}
                 </span>
               </span>
               <span className="inline-flex items-center gap-1.5 font-mono text-xs text-subtle">

@@ -13,7 +13,7 @@ export function Awards() {
     <section id="awards" className="scroll-mt-20 border-t border-line py-20 sm:py-28">
       <div className="container-content">
         <SectionHeading
-          index="05"
+          index="06"
           eyebrow="Achievements"
           title="Awards & recognition"
           description="Hackathon placements, scholarships, and certifications earned along the way."

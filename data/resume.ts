@@ -24,15 +24,17 @@ export const profile = {
   },
 } as const;
 
-// Internship availability shown in the hero and contact sections.
+// Current status shown in the hero and contact sections.
 export const availability = {
-  earliest: "September 2026",
-  officialStart: "12 October 2026",
-  officialEnd: "12 February 2027",
-  // Short line for the hero badge.
-  short: "Available from September 2026",
+  // Pill label in the hero.
+  badge: "Interning at KWAP",
+  // Short line next to the hero badge.
+  short: "Graduating March 2027",
+  // Intro paragraph in the contact section.
+  intro:
+    "I'm currently interning at KWAP and graduating in March 2027. If you think I'd be a good fit for your team, I'd love to hear from you.",
   // Full sentence for the contact section.
-  full: "I can start as early as September 2026. My official internship period runs 12 October 2026 to 12 February 2027.",
+  full: "Internship at KWAP runs until 12 February 2027. Open to opportunities after graduation (March 2027).",
 } as const;
 
 // Short punchy stats for the hero strip.
@@ -47,17 +49,49 @@ export type Highlight = {
 };
 
 export const highlights: Highlight[] = [
-  { text: "3.66", label: "Current CGPA" },
-  { to: 5, suffix: "/5", label: "Dean's List Semesters" },
-  { to: 2, suffix: "×", label: "International Gold Awards" },
+  { text: "3.70", label: "Current CGPA" },
+  { to: 6, suffix: "/6", label: "Dean's List Semesters" },
+  { to: 3, suffix: "×", label: "International Gold Awards" },
   { text: "JPA", label: "Scholarship Recipient" },
 ];
 
 export const about = [
-  "I'm a JPA scholar and Software Engineering student at Universiti Kuala Lumpur MIIT, on the Dean's List for all five of my semesters so far. I build full-stack and mobile applications with Flutter, Next.js, and FastAPI, grounded in a solid foundation of SQL, NoSQL, REST API design, and data structures & algorithms.",
-  "My focus lately is applied AI: Generative AI, Retrieval-Augmented Generation (RAG), LangChain, and multi-agent LLM pipelines, paired with cloud deployment on Google Cloud Platform and Agile/Scrum team workflows. I like taking an idea from a whiteboard sketch to a production-grade system that people can actually use.",
-  "That work has been recognised with two international Gold Awards and multiple national and international hackathon placements, consistently shipped under competitive, deadline-driven conditions. I'm now looking for an internship where I can keep building meaningful software alongside a strong engineering team.",
+  "I'm a JPA scholar and Software Engineering student at Universiti Kuala Lumpur MIIT (CGPA 3.70), on the Dean's List for all six of my semesters so far. I'm currently interning at KWAP in the Technology Solution Delivery (TSV) team, building software and AI workflows with agentic coding tools, and I take on freelance client projects through Aura Labs.",
+  "I build full-stack and mobile applications with Flutter, Next.js, and FastAPI, grounded in SQL, NoSQL, REST API design, and data structures & algorithms. My focus is applied AI: Generative AI, Retrieval-Augmented Generation (RAG), LangChain, and multi-agent LLM pipelines, paired with cloud deployment on Google Cloud Platform and Agile/Scrum team workflows.",
+  "That work has been recognised with three international Gold Awards, an international Silver Award, and multiple national and international hackathon placements, consistently shipped under competitive, deadline-driven conditions.",
 ] as const;
+
+export type ExperienceItem = {
+  role: string;
+  organization: string;
+  link?: { label: string; href: string };
+  period: string;
+  points: string[];
+  tags: string[];
+};
+
+export const experience: ExperienceItem[] = [
+  {
+    role: "Intern · Technology Solution Delivery (TSV)",
+    organization: "Kumpulan Wang Persaraan (Diperbadankan) · KWAP",
+    period: "Ongoing to 12 Feb 2027",
+    points: [
+      "Building software and AI workflow solutions within the TSV team using agentic coding (Claude Code, Codex, agy), agent skills, multi-agent workflows and Playwright testing, supporting faster technology solution delivery.",
+      "Gained hands-on experience with ATT Eggplant for automated testing, strengthening test coverage for enterprise software delivery.",
+    ],
+    tags: ["Agentic Coding", "Multi-Agent Workflows", "Playwright", "ATT Eggplant"],
+  },
+  {
+    role: "Freelance Software Developer",
+    organization: "Aura Labs",
+    link: { label: "auralabs.my", href: "https://auralabs.my" },
+    period: "Ongoing",
+    points: [
+      "Delivered end-to-end software projects for multiple clients, from requirements to deployment, helping them launch working digital solutions.",
+    ],
+    tags: ["Full-Stack", "Client Delivery"],
+  },
+];
 
 export type SkillGroup = {
   category: string;
@@ -81,6 +115,9 @@ export const skillGroups: SkillGroup[] = [
       "Multi-Agent Systems",
       "Prompt Engineering",
       "LLM Orchestration",
+      "Agentic Coding (Claude Code, Codex, agy)",
+      "Agent Skills",
+      "AI Workflow Automation",
       "Vector Databases (ChromaDB)",
     ],
   },
@@ -101,6 +138,8 @@ export const skillGroups: SkillGroup[] = [
       "CI/CD (GitHub Actions)",
       "Agile / Scrum",
       "Unit Testing",
+      "E2E Testing (Playwright, ATT Eggplant)",
+      "Project Risk Management",
       "Data Structures & Algorithms",
     ],
   },
@@ -117,10 +156,18 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    title: "NADI",
+    subtitle: "Navigasi Aptitud Digital Interaktif · SK Kangka Tebrau, Johor · i-i ARC 2026",
+    description:
+      "A digital career-guidance tool for Year Six pupils, co-built for SK Kangka Tebrau where I served as Technical and Academic Advisor alongside a UniKL MIIT lecturer. Our action research validated NADI's effectiveness in raising career awareness, giving counselling teachers a digital guidance tool, and earned a Certificate of Appreciation at the National Counselling Teachers Professionalism Symposium 2026.",
+    tags: ["EdTech", "Action Research", "Career Guidance"],
+    badge: "International Gold (Action Research) · Silver (Innovation)",
+  },
+  {
     title: "MySmartStudy",
     subtitle: "AI-Enhanced Collaborative LMS · Final Year Project",
     description:
-      "A full-stack learning management system covering course management, quizzes, a gradebook, and real-time collaborative mind-mapping. I engineered a production RAG pipeline (ChromaDB + Gemini 2.5 Flash) deployed on Google Cloud Run.",
+      "A full-stack learning management system I co-developed, covering course management, quizzes, a gradebook, and real-time collaborative mind-mapping. I engineered a production RAG pipeline (ChromaDB + Gemini 2.5 Flash) deployed on Google Cloud Run.",
     tags: ["Next.js", "Flutter", "FastAPI", "RAG", "ChromaDB", "GCP"],
     badge: "2× International Gold · MyIPO Registered",
   },
@@ -161,7 +208,7 @@ export const education: EducationItem[] = [
     institution: "Universiti Kuala Lumpur, MIIT",
     degree: "Bachelor of Information Technology (Hons.) in Software Engineering",
     period: "2023 to Expected Mar 2027",
-    detail: "Current CGPA: 3.66 · Dean's List (5/5 semesters) · JPA Scholar (PIDN)",
+    detail: "Current CGPA: 3.70 · Dean's List (6/6 semesters) · JPA Scholar (PIDN)",
     coursework: [
       "Web Development",
       "Mobile Development",
@@ -180,16 +227,22 @@ export type Achievement = {
 };
 
 export const achievements: Achievement[] = [
+  { title: "Gold Award · i-i ARC 2026 (NADI Action Research)", level: "International", year: "2026" },
+  { title: "Silver Award · i-i ARC 2026 (NADI Innovation Project)", level: "International", year: "2026" },
   { title: "Gold Award · IVIX Innovation Competition", level: "International", year: "2026" },
   { title: "Gold Award · FIISME 2026", level: "International", year: "2026" },
+  { title: "Certificate of Appreciation · Technical & Academic Advisor, NADI (SK Kangka Tebrau)", level: "Recognition", year: "2026" },
   { title: "Chin Hin Hackathon 2026 · DXP-E (Merit Award, Finalist)", level: "National", year: "2026" },
   { title: "Gemini 3 Hackathon (Devpost)", level: "International", year: "2026" },
   { title: "Cursor x Anthropic Hackathon Malaysia", level: "International", year: "2025" },
   { title: "KitaHack 2026", level: "National", year: "2026" },
-  { title: "Dean's List Award (5 of 5 Semesters)", level: "University", year: "2023 to 2025" },
-  { title: "JPA · Program Ijazah Dalam Negara (PIDN)", level: "Scholarship", year: "2024" },
+  { title: "Dean's List Award (6 of 6 Semesters)", level: "University", year: "2023 to 2026" },
+  { title: "JPA · Program Ijazah Dalam Negara (PIDN)", level: "Scholarship", year: "2023 to Present" },
+  { title: "AI-Powered Project Management (PXP)", level: "Certification", year: "2026" },
+  { title: "Project Risk Management (PXP)", level: "Certification", year: "2026" },
   { title: "Google AI Professional Certificate", level: "Certification", year: "2026" },
   { title: "Google Project Management Specialization", level: "Certification", year: "2025" },
+  { title: "MUET Band 4", level: "Certification", year: "2023" },
 ];
 
 export type Involvement = {
@@ -204,12 +257,13 @@ export const involvement: Involvement[] = [
     role: "Floor Manager",
     organization: "Appreciation Night & Dean's List Awards, UniKL MIIT",
     period: "2024 to 2025",
-    detail: "Managed floor operations for major university-wide recognition events.",
+    detail: "Managed floor operations for university-wide recognition events, keeping programmes on schedule and running smoothly.",
   },
   {
     role: "Committee Member · Protocol Team",
     organization: "MIIT Phantom Unite & Welcoming Orientation Week (WOW), UniKL MIIT",
     period: "2024 to 2025",
+    detail: "Supported protocol and orientation operations, helping deliver well-organised welcome events.",
   },
 ];
 

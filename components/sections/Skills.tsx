@@ -7,7 +7,7 @@ export function Skills() {
     <section id="skills" className="scroll-mt-20 border-t border-line py-20 sm:py-28">
       <div className="container-content">
         <SectionHeading
-          index="02"
+          index="03"
           eyebrow="Skills"
           title="Tools I build with"
           description="A working toolkit across languages, frameworks, applied AI, cloud, and engineering practice."

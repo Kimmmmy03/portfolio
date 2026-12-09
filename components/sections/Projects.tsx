@@ -9,7 +9,7 @@ export function Projects() {
     <section id="projects" className="scroll-mt-20 border-t border-line py-20 sm:py-28">
       <div className="container-content">
         <SectionHeading
-          index="03"
+          index="04"
           eyebrow="Projects"
           title="Things I've built"
           description="Selected projects from hackathons, competitions, and coursework, most shipped end-to-end under deadline."

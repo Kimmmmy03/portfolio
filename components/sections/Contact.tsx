@@ -39,7 +39,7 @@ export function Contact() {
       <div className="container-content">
         <Reveal className="mx-auto max-w-3xl text-center">
           <div className="mb-3 flex items-center justify-center gap-3">
-            <span className="font-mono text-xs text-subtle">06</span>
+            <span className="font-mono text-xs text-subtle">07</span>
             <span className="h-px w-8 bg-line" />
             <span className="eyebrow">Contact</span>
           </div>
@@ -47,9 +47,7 @@ export function Contact() {
             Let&apos;s build something together
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-muted">
-            I&apos;m actively looking for a software engineering internship. If you
-            think I&apos;d be a good fit for your team, I&apos;d love to hear from
-            you.
+            {availability.intro}
           </p>
 
           {/* Availability */}
