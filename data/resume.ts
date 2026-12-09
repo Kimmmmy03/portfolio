@@ -87,17 +87,19 @@ export const experience: ExperienceItem[] = [
     organization: "Kumpulan Wang Persaraan (Diperbadankan) · KWAP",
     period: "Ongoing to 12 Feb 2027",
     points: [
-      "Building software and AI workflow solutions within the TSV team using agentic coding (Claude Code, Codex, agy), agent skills, multi-agent workflows and Playwright testing, supporting faster technology solution delivery.",
-      "Working with Microsoft SQL Server for data and database tasks and Fork for Git version control within the TSV team, applying team-standard tooling to deliver reliable software.",
-      "Gained hands-on experience with ATT Eggplant for automated testing, strengthening test coverage for enterprise software delivery.",
+      "Developed full-stack features (C#/.NET, JavaScript, Microsoft SQL Server) for KWAP's internal work-management system, including dashboards, charts, filters, a customizable home page and secure access through Active Directory (LDAP), giving staff clearer visibility of their work.",
+      "Built automated end-to-end tests with Playwright, supported the Eggplant QA automation pilot and created an AI tool that generates QA test documents, cutting manual testing and documentation effort.",
+      "Set up multi-agent AI coding workflows (Claude Code, Codex, agy) and local models (Ollama), delivered a team knowledge-transfer session on AI-assisted coding and presented the system at a KWAP HQ demo, working in Agile/Scrum with PMO and QA teams using Fork/Git.",
     ],
     tags: [
-      "Agentic Coding",
-      "Multi-Agent Workflows",
+      "C# / .NET",
+      "JavaScript",
       "Microsoft SQL Server",
-      "Fork (Git)",
+      "Active Directory (LDAP)",
       "Playwright",
-      "ATT Eggplant",
+      "Eggplant",
+      "Agentic Coding",
+      "Ollama",
     ],
   },
   {
@@ -120,11 +122,11 @@ export type SkillGroup = {
 export const skillGroups: SkillGroup[] = [
   {
     category: "Languages",
-    skills: ["Python", "Java", "C#", "Dart", "PHP", "SQL", "HTML", "CSS"],
+    skills: ["Python", "Java", "C#", "JavaScript", "Dart", "PHP", "SQL", "HTML", "CSS"],
   },
   {
     category: "Frameworks & Libraries",
-    skills: ["Next.js", "Flutter", "FastAPI", "LangChain", "REST APIs", "Microservices"],
+    skills: ["Next.js", "Flutter", "FastAPI", ".NET", "LangChain", "REST APIs", "Microservices"],
   },
   {
     category: "AI / LLM Engineering",
@@ -136,6 +138,7 @@ export const skillGroups: SkillGroup[] = [
       "LLM Orchestration",
       "Agentic Coding (Claude Code, Codex, agy)",
       "Agent Skills",
+      "Local LLMs (Ollama)",
       "AI Workflow Automation",
       "Vector Databases (ChromaDB)",
     ],
@@ -155,11 +158,13 @@ export const skillGroups: SkillGroup[] = [
     category: "Tools & Practices",
     skills: [
       "Git / GitHub",
+      "GitLab",
       "Fork",
+      "Active Directory (LDAP)",
       "CI/CD (GitHub Actions)",
       "Agile / Scrum",
       "Unit Testing",
-      "E2E Testing (Playwright, ATT Eggplant)",
+      "E2E Testing (Playwright, Selenium, Eggplant)",
       "Project Risk Management",
       "Data Structures & Algorithms",
     ],
