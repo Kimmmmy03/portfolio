@@ -43,7 +43,7 @@ export function Nav() {
           Akmal<span className="text-accent">.</span>
         </a>
 
-        <div className="hidden items-center gap-1 md:flex">
+        <div className="hidden items-center gap-1 lg:flex">
           {links.map((link) => (
             <a
               key={link.href}
@@ -69,7 +69,7 @@ export function Nav() {
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
-            className="grid h-9 w-9 place-items-center rounded-full border border-line bg-card text-muted md:hidden"
+            className="grid h-9 w-9 place-items-center rounded-full border border-line bg-card text-muted lg:hidden"
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -77,7 +77,7 @@ export function Nav() {
       </nav>
 
       {open ? (
-        <div className="border-t border-line bg-paper/95 backdrop-blur-md md:hidden">
+        <div className="border-t border-line bg-paper/95 backdrop-blur-md lg:hidden">
           <div className="container-content flex flex-col py-3">
             {links.map((link) => (
               <a

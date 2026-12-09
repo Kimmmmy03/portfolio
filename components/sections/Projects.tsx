@@ -1,10 +1,15 @@
+"use client";
+
 import { Award, ArrowUpRight, Github } from "lucide-react";
 import { projects } from "@/data/resume";
 import { Reveal } from "../Reveal";
 import { SectionHeading } from "../SectionHeading";
 import SpotlightCard from "../reactbits/SpotlightCard";
+import { useTheme } from "../ThemeProvider";
 
 export function Projects() {
+  const { theme } = useTheme();
+
   return (
     <section id="projects" className="scroll-mt-20 border-t border-line py-20 sm:py-28">
       <div className="container-content">
@@ -23,7 +28,20 @@ export function Projects() {
               as="article"
               className="h-full"
             >
-              <SpotlightCard className="group flex h-full flex-col p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 sm:p-7">
+              <SpotlightCard
+                theme={theme}
+                spotlightColor={theme === "dark" ? "#2dd4bf" : "#0f766e"}
+                intensity={0.18}
+                borderGlow={0.8}
+                // Match the site's own card surface and border tokens.
+                style={
+                  {
+                    "--spotlight-card-surface": "rgb(var(--card))",
+                    "--spotlight-card-border": "rgb(var(--line))",
+                  } as React.CSSProperties
+                }
+                className="group flex h-full flex-col !rounded-2xl !p-6 transition-transform duration-300 hover:-translate-y-1 sm:!p-7"
+              >
                 <div className="mb-4 flex items-start justify-between gap-4">
                   <div>
                     <h3 className="font-display text-xl font-medium tracking-tight text-ink">

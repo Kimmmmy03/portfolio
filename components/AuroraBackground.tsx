@@ -2,12 +2,12 @@
 
 import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
-import { useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "motion/react";
 import { useTheme } from "./ThemeProvider";
 
-// Code-split the WebGL component (and its `ogl` dependency) into its own chunk.
-// It's only fetched when the component below actually renders it — i.e. on
-// larger screens — so phones never download `ogl` at all.
+// Code-split the WebGL component into its own chunk. It's only fetched when the
+// component below actually renders it, i.e. on larger screens, so phones never
+// download it at all.
 const Aurora = dynamic(() => import("./reactbits/Aurora"), { ssr: false });
 
 // On-brand tuning of the Aurora background. Kept subtle and masked so it reads
@@ -57,6 +57,8 @@ export function AuroraBackground() {
         amplitude={0.9}
         blend={0.6}
         speed={0.35}
+        lightMode={!isDark}
+        dpr={1}
       />
     </div>
   );

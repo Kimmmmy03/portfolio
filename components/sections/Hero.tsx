@@ -1,24 +1,24 @@
 "use client";
 
-import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
-import { ArrowDown, Award, CalendarCheck, Download, MapPin } from "lucide-react";
+import { motion, useReducedMotion, type Variants } from "motion/react";
+import { ArrowDown, CalendarCheck, Download, MapPin } from "lucide-react";
 import { profile, highlights, availability } from "@/data/resume";
 import { SocialLinks } from "../SocialLinks";
 import { AuroraBackground } from "../AuroraBackground";
+import { HeroLanyard } from "../HeroLanyard";
 import CountUp from "../reactbits/CountUp";
 import RotatingText from "../reactbits/RotatingText";
 
 export function Hero() {
   const reduce = useReducedMotion();
 
-  const container = {
+  const container: Variants = {
     hidden: {},
     show: {
       transition: { staggerChildren: 0.09, delayChildren: 0.05 },
     },
   };
-  const item = {
+  const item: Variants = {
     hidden: reduce ? { opacity: 0 } : { opacity: 0, y: 16 },
     show: {
       opacity: 1,
@@ -123,58 +123,16 @@ export function Hero() {
             </motion.div>
           </motion.div>
 
-          {/* Portrait — transparent cutout over a gradient panel */}
+          {/* Interactive lanyard ID badge (React Bits). On large screens the
+              strap is pulled up behind the nav so it looks like it hangs from
+              the top of the page; the top edge fades in either way. */}
           <motion.div
-            initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.94 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{
-              duration: 0.7,
-              delay: 0.15,
-              ease: [0.21, 0.47, 0.32, 0.98],
-            }}
-            className="relative mx-auto w-full max-w-[19rem] sm:max-w-sm"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="relative -mx-4 -mb-6 sm:mx-0 lg:-mb-10 lg:-mt-40"
           >
-            {/* decorative accent square peeking behind the arch */}
-            <div
-              aria-hidden
-              className="absolute -right-3 top-8 h-16 w-16 rounded-2xl border-2 border-accent/30"
-            />
-            <div
-              aria-hidden
-              className="absolute -left-3 bottom-24 h-2.5 w-2.5 rounded-full bg-accent"
-            />
-
-            {/* arch frame */}
-            <div className="relative overflow-hidden rounded-t-[9rem] rounded-b-[2.5rem] border border-line bg-gradient-to-b from-emerald2/25 via-accent/10 to-card/30 px-5 pt-8">
-              {/* dotted texture */}
-              <div
-                aria-hidden
-                className="bg-grid absolute inset-0 opacity-60 [mask-image:linear-gradient(to_bottom,black,transparent_78%)]"
-              />
-              {/* soft glow behind the head */}
-              <div
-                aria-hidden
-                className="absolute left-1/2 top-6 h-44 w-44 -translate-x-1/2 rounded-full bg-accent-soft/30 blur-3xl"
-              />
-              {/* the cutout: fills the arch, bottom fades into the frame */}
-              <Image
-                src={profile.photoPath}
-                alt={`Portrait of ${profile.name}`}
-                width={2244}
-                height={2464}
-                priority
-                sizes="(min-width: 1024px) 352px, (min-width: 640px) 320px, 288px"
-                className="relative z-10 mx-auto h-auto w-full object-bottom [mask-image:linear-gradient(to_bottom,black_92%,transparent_100%)]"
-              />
-            </div>
-
-            {/* floating credibility chip */}
-            <div className="absolute -left-3 bottom-8 z-20 flex items-center gap-1.5 rounded-full border border-line bg-card/90 px-3 py-1.5 shadow-lg backdrop-blur sm:-left-6">
-              <Award className="h-4 w-4 text-accent" />
-              <span className="text-xs font-semibold text-ink">
-                2× Intl. Gold
-              </span>
-            </div>
+            <HeroLanyard className="h-[27rem] w-full [mask-image:linear-gradient(to_bottom,transparent,black_14%)] sm:h-[32rem] lg:h-[46rem]" />
           </motion.div>
         </div>
 
