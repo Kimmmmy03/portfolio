@@ -31,8 +31,8 @@ function StaticBadge() {
           <Image
             src={PHOTO}
             alt={`Portrait of ${profile.name}`}
-            width={768}
-            height={839}
+            width={1100}
+            height={1201}
             sizes="272px"
             className="h-auto w-full"
             priority
@@ -127,7 +127,7 @@ export function HeroLanyard({ className = "" }: { className?: string }) {
           finish="glossy"
           metal="silver"
           cornerRadius={0.35}
-          size={compact ? 0.68 : 0.56}
+          size={compact ? 0.7 : 0.6}
           strapLength={compact ? 0.32 : 0.42}
           strapWidth={0.7}
           gravity={1}

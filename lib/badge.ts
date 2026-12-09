@@ -114,9 +114,13 @@ function paintFront(ctx: CanvasRenderingContext2D, photo: HTMLImageElement | nul
   ctx.fill();
   ctx.clip();
   if (photo) {
-    const h = 650;
-    const w = (photo.width / photo.height) * h;
-    ctx.drawImage(photo, W / 2 - w / 2, py + ph - h, w, h);
+    // Head-and-shoulders crop: the photo is a little wider than the panel and
+    // overflows the bottom, so the face takes up as much of the card as possible.
+    const w = pw + 40;
+    const h = (photo.height / photo.width) * w;
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(photo, W / 2 - w / 2, py + 22, w, h);
   }
   ctx.restore();
   ctx.save();
@@ -221,6 +225,16 @@ function paintBack(ctx: CanvasRenderingContext2D, display: string, sans: string)
   spaced(ctx, "TAP TO FLIP · DRAG TO SWING", W / 2, 1400, 3, "center");
 }
 
+// Lossless PNG as an object URL: no JPEG artefacts on the photo and no large
+// base64 strings.
+function toUrl(canvas: HTMLCanvasElement) {
+  return new Promise<string>((resolve) => {
+    canvas.toBlob((blob) => {
+      resolve(blob ? URL.createObjectURL(blob) : canvas.toDataURL("image/png"));
+    }, "image/png");
+  });
+}
+
 function paintStrap(sans: string) {
   // One tile of the strap; the Lanyard repeats it along the band's length.
   const canvas = document.createElement("canvas");
@@ -239,7 +253,7 @@ function paintStrap(sans: string) {
   const label = `${profile.shortName.toUpperCase()}  ✦`;
   ctx.fillText(label, canvas.width / 4, canvas.height / 2 + 2);
   ctx.fillText(label, (canvas.width * 3) / 4, canvas.height / 2 + 2);
-  return canvas.toDataURL("image/png");
+  return toUrl(canvas);
 }
 
 let cached: Promise<BadgeImages> | null = null;
@@ -256,17 +270,23 @@ export function buildBadgeImages(photoSrc: string): Promise<BadgeImages> {
     ]).catch(() => undefined);
     const photo = await loadImage(photoSrc);
 
-    const face = document.createElement("canvas");
-    face.width = W;
-    face.height = H;
-    const ctx = face.getContext("2d")!;
-    paintFront(ctx, photo, display, sans);
-    const front = face.toDataURL("image/jpeg", 0.9);
-    ctx.clearRect(0, 0, W, H);
-    paintBack(ctx, display, sans);
-    const back = face.toDataURL("image/jpeg", 0.9);
+    const makeFace = () => {
+      const c = document.createElement("canvas");
+      c.width = W;
+      c.height = H;
+      return c;
+    };
+    const frontCanvas = makeFace();
+    paintFront(frontCanvas.getContext("2d")!, photo, display, sans);
+    const backCanvas = makeFace();
+    paintBack(backCanvas.getContext("2d")!, display, sans);
 
-    return { front, back, strap: paintStrap(sans) };
+    const [front, back, strap] = await Promise.all([
+      toUrl(frontCanvas),
+      toUrl(backCanvas),
+      paintStrap(sans),
+    ]);
+    return { front, back, strap };
   })();
   cached.catch(() => {
     cached = null;

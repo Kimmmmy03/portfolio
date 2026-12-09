@@ -130,7 +130,7 @@ export function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="relative -mx-4 -mb-6 sm:mx-0 lg:-mb-10 lg:-mt-40"
+            className="relative -mx-4 -mb-6 sm:mx-0 lg:-mb-10 lg:-ml-14 lg:-mr-6 lg:-mt-40"
           >
             <HeroLanyard className="h-[27rem] w-full [mask-image:linear-gradient(to_bottom,transparent,black_14%)] sm:h-[32rem] lg:h-[46rem]" />
           </motion.div>
