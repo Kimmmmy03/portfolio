@@ -10,13 +10,16 @@ import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/sections/Footer";
 import { profile } from "@/data/resume";
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://akmal-hakimi.vercel.app";
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: profile.name,
   jobTitle: profile.role,
   email: `mailto:${profile.email}`,
-  url: profile.socials.github,
+  url: siteUrl,
   sameAs: [profile.socials.github, profile.socials.linkedin],
   alumniOf: {
     "@type": "CollegeOrUniversity",
